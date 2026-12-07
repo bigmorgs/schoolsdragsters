@@ -1,7 +1,7 @@
 // Everything you are likely to edit lives in this file.
 
 // The GitHub repository that holds the downloadable files.
-export const REPO = 'https://github.com/bigmorgs/schoolsdragsters.git';
+export const REPO = 'https://github.com/bigmorgs/schoolsdragsters';
 
 export const CONTACT_EMAIL = ''; // shown in the footer when filled in
 
