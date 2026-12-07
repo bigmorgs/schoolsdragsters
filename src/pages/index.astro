@@ -1,15 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import logo from '../assets/logo.png';
 ---
 <Base>
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <h1>Design it.<br />Print it.<br />Race it.</h1>
       <p>Schools' Dragsters is an open-source CO₂ dragster competition for schools. Students design a car in CAD, test it in a virtual wind tunnel, 3D print it and race it down a 20 metre track.</p>
       <div class="btns">
         <a class="btn" href="/downloads">Get the files</a>
         <a class="btn ghost" href="/gallery">See it in action</a>
       </div>
+      </div>
+      <Image class="hero-logo" src={logo} alt="Schools' Dragsters logo" width={840} loading="eager" />
     </div>
     <div class="strip" aria-hidden="true"></div>
   </div>
@@ -53,3 +58,11 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 </Base>
+<style>
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px; align-items:center; }
+  .hero-logo { width:100%; max-width:420px; justify-self:end; }
+  @media (max-width:760px) {
+    .hero-grid { grid-template-columns:1fr; gap:24px; }
+    .hero-logo { order:-1; max-width:220px; justify-self:start; }
+  }
+</style>
