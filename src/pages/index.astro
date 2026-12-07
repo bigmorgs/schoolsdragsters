@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Design it.<br />Print it.<br />Race it.</h1>
+      <p>Schools' Dragsters is an open-source CO₂ dragster competition for schools. Students design a car in CAD, test it in a virtual wind tunnel, 3D print it and race it down a 20 metre track.</p>
+      <div class="btns">
+        <a class="btn" href="/downloads">Get the files</a>
+        <a class="btn ghost" href="/gallery">See it in action</a>
+      </div>
+    </div>
+    <div class="strip" aria-hidden="true"></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Design</h3><p>Students model their own car in Onshape to a set of technical regulations. There is no starter file, so every car is different.</p></li>
+        <li><h3>Test</h3><p>The free wind tunnel app shows the airflow around the car, measures its drag and predicts its race time.</p></li>
+        <li><h3>Print</h3><p>Cars are 3D printed. This is where students find that mass matters even more than drag.</p></li>
+        <li><h3>Race</h3><p>Cars are scrutineered, then raced side by side, powered by an 8 g CO₂ cartridge and timed electronically.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Everything you need to run it</h2>
+      <p>The whole package is free and open source, so any school can build a track, run the unit and enter a team.</p>
+      <div class="grid">
+        <div class="card"><h3>Regulations</h3><p>Technical regulations, scrutineering tests, scoring and an engineering portfolio rubric.</p></div>
+        <div class="card"><h3>Track and launcher</h3><p>Build plans for the track, the start mechanism, the gantries and the system that stops the cars.</p></div>
+        <div class="card"><h3>Timing system</h3><p>Arduino wiring and code for the start buttons, finish sensors and race times.</p></div>
+        <div class="card"><h3>Wind tunnel software</h3><p>A Mac app, built on OpenFOAM, that students install and run themselves.</p></div>
+        <div class="card"><h3>Teaching resources</h3><p>Lesson plans and an aerodynamics worksheet for the classroom.</p></div>
+      </div>
+      <div class="btns"><a class="btn" href="/downloads">Go to downloads</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The race in numbers</h2>
+      <dl class="facts">
+        <div><dt>Track</dt><dd>20 m</dd></div>
+        <div><dt>Cartridge</dt><dd>8 g CO₂</dd></div>
+        <div><dt>Minimum car mass</dt><dd>50 g</dd></div>
+        <div><dt>Maximum length</dt><dd>240 mm</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

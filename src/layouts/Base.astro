@@ -1,0 +1,86 @@
+---
+import { REPO, CONTACT_EMAIL } from '../data/site.js';
+const { title, description = "An open-source CO₂ dragster competition for schools: regulations, track plans, timing system, wind tunnel software and lesson resources." } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [['/', 'About'], ['/gallery', 'Gallery'], ['/downloads', 'Downloads']];
+const pageTitle = title ? `${title} · Schools' Dragsters` : "Schools' Dragsters";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>Schools' Dragsters</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer>
+    <div class="wrap foot">
+      <p>Schools' Dragsters is open source. Use it, change it and share it.</p>
+      <p>
+        <a href={REPO}>GitHub</a>
+        {CONTACT_EMAIL && <> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></>}
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
+<style is:global>
+  :root { --ink:#15171a; --paper:#f6f4ef; --card:#fff; --line:#dcd8cf; --mute:#5d6168; --red:#d7261e; --amber:#f2a900; --green:#1f9d55; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  h1,h2,h3 { font-family:"Avenir Next Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif; font-weight:800; letter-spacing:-.01em; line-height:1.08; margin:0 0 .5em; text-transform:uppercase; }
+  h1 { font-size:clamp(2.4rem,7vw,4.6rem); }
+  h2 { font-size:clamp(1.5rem,3.4vw,2.1rem); }
+  h3 { font-size:1.1rem; letter-spacing:.02em; }
+  p { margin:0 0 1em; max-width:66ch; }
+  a { color:inherit; text-underline-offset:3px; }
+  a:hover { color:var(--red); }
+  img { max-width:100%; height:auto; display:block; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  .top { background:var(--ink); color:#fff; position:sticky; top:0; z-index:5; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font:800 1.15rem "Avenir Next Condensed","Arial Narrow",system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; color:#fff; }
+  .lights { display:inline-flex; gap:3px; } .lights i { width:9px; height:9px; border-radius:50%; background:var(--red); }
+  .lights i:nth-child(2){ background:var(--amber);} .lights i:nth-child(3){ background:var(--green);}
+  nav { display:flex; gap:4px; }
+  nav a { color:#fff; text-decoration:none; padding:8px 12px; border-radius:6px; font-weight:600; font-size:.95rem; }
+  nav a:hover { background:#2a2d32; color:#fff; } nav a[aria-current] { background:var(--red); }
+  .hero { background:var(--ink); color:#fff; padding:56px 0 0; }
+  .hero p { font-size:1.2rem; color:#d6d8db; max-width:56ch; }
+  .strip { height:26px; margin-top:44px; background:repeating-conic-gradient(#fff 0 25%, var(--ink) 0 50%) 0 0/26px 26px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:8px; font-weight:700; text-decoration:none; background:var(--red); color:#fff; border:2px solid var(--red); }
+  .btn:hover { background:#b51e17; border-color:#b51e17; color:#fff; }
+  .btn.ghost { background:transparent; border-color:#fff; } .btn.ghost:hover { background:#fff; color:var(--ink); }
+  section { padding:52px 0; } section + section { border-top:1px solid var(--line); }
+  .page-head { padding:44px 0 8px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card p { margin:0; color:var(--mute); font-size:.97rem; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .steps li { counter-increment:s; border-top:4px solid var(--ink); padding-top:12px; }
+  .steps li::before { content:counter(s,decimal-leading-zero); font:800 1.6rem "Avenir Next Condensed","Arial Narrow",system-ui,sans-serif; color:var(--red); display:block; }
+  .steps p { color:var(--mute); margin:0; font-size:.97rem; }
+  .facts { display:flex; flex-wrap:wrap; gap:28px 48px; margin:0; }
+  .facts div { min-width:120px; } .facts dt { color:var(--mute); font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; }
+  .facts dd { margin:0; font:800 2rem "Avenir Next Condensed","Arial Narrow",system-ui,sans-serif; }
+  .empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:28px; color:var(--mute); }
+  footer { background:var(--ink); color:#c9ccd0; margin-top:40px; padding:28px 0; font-size:.93rem; }
+  .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; } .foot p { margin:0; }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+</style>

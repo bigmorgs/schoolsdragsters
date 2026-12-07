@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { VIDEOS, CAPTIONS } from '../data/site.js';
+// Every image dropped into src/assets/gallery appears here automatically, in file-name order.
+const files = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true });
+const photos = Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(([p, m]) => {
+  const name = p.split('/').pop();
+  return { src: m.default, name, caption: CAPTIONS[name] ?? '' };
+});
+---
+<Base title="Gallery" description="Photos and videos from Schools' Dragsters races and builds.">
+  <div class="wrap page-head"><h1>Gallery</h1></div>
+
+  <section>
+    <div class="wrap">
+      <h2>Videos</h2>
+      {VIDEOS.length === 0 ? <p class="empty">Videos are coming soon.</p> :
+        <div class="videos">
+          {VIDEOS.map(v => (
+            <figure>
+              <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.caption || 'Video'} loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>
+              {v.caption && <figcaption>{v.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Photos</h2>
+      {photos.length === 0 ? <p class="empty">Photos are coming soon.</p> :
+        <div class="photos">
+          {photos.map(p => (
+            <figure>
+              <a href={p.src.src}><Image src={p.src} alt={p.caption || 'Schools Dragsters photo'} width={720} loading="lazy" /></a>
+              {p.caption && <figcaption>{p.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>}
+    </div>
+  </section>
+</Base>
+<style>
+  .videos { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .photos { columns:3 260px; column-gap:16px; }
+  figure { margin:0 0 16px; break-inside:avoid; }
+  iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:10px; background:#000; display:block; }
+  .photos img { border-radius:10px; width:100%; }
+  figcaption { color:var(--mute); font-size:.9rem; margin-top:6px; }
+</style>

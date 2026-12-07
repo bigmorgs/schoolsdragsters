@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { DOWNLOADS, REPO } from '../data/site.js';
+---
+<Base title="Downloads" description="Regulations, track plans, CAD files, timing code, wind tunnel software and lesson resources for Schools' Dragsters.">
+  <div class="wrap page-head">
+    <h1>Downloads</h1>
+    <p>Everything is free and open source. The files are hosted on <a href={REPO}>GitHub</a>, where you can also see what has changed between versions.</p>
+  </div>
+  {DOWNLOADS.map(g => (
+    <section>
+      <div class="wrap">
+        <h2>{g.group}</h2>
+        <ul class="dl">
+          {g.items.map(i => (
+            <li>
+              <div><h3>{i.title}</h3><p>{i.note}</p></div>
+              {i.url
+                ? <a class="btn" href={i.url}>{i.type === 'GitHub' ? 'View on GitHub' : `Download ${i.type}`}</a>
+                : <span class="soon">Coming soon</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  section { padding:34px 0; }
+  .dl { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .dl li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+  .dl h3 { margin:0 0 2px; text-transform:none; font-size:1.08rem; letter-spacing:0; }
+  .dl p { margin:0; color:var(--mute); font-size:.95rem; }
+  .btn { padding:9px 16px; white-space:nowrap; font-size:.95rem; }
+  .soon { color:var(--mute); font-size:.9rem; border:1px dashed var(--line); border-radius:8px; padding:8px 14px; white-space:nowrap; }
+</style>
