@@ -1,7 +1,10 @@
 // Everything you are likely to edit lives in this file.
 
 // The GitHub repository that holds the downloadable files.
-export const REPO = 'https://github.com/bigmorgs/schoolsdragsters.git';
+export const REPO = 'https://github.com/bigmorgs/schoolsdragsters-files';
+
+// The wind tunnel app's source code and releases.
+export const SOFTWARE = 'https://github.com/bigmorgs/dragster-wind-tunnel';
 
 export const CONTACT_EMAIL = ''; // shown in the footer when filled in
 
@@ -21,7 +24,7 @@ export const DOWNLOADS = [
   {
     group: 'Regulations',
     items: [
-      { title: 'Technical regulations and competition rules (Seniors)', note: 'Car dimensions, scrutineering, scoring and the engineering portfolio.', type: 'PDF', url: '' },
+      { title: 'Technical regulations and competition rules (Seniors)', note: 'Car dimensions, scrutineering, scoring and the engineering portfolio.', type: 'PDF', url: `${REPO}/raw/main/regulations/regulations-seniors.pdf` },
       { title: 'Required parts: roll cage and helmet', note: 'The two parts every car must include.', type: 'STEP', url: '' },
       { title: 'Scrutineering gauges', note: 'Printable gauges for checking cars before racing.', type: 'STEP', url: '' },
     ],
@@ -29,17 +32,17 @@ export const DOWNLOADS = [
   {
     group: 'Wind tunnel software',
     items: [
-      { title: 'Dragster Wind Tunnel for Mac', note: 'Test a car exported from Onshape as a STEP file, see the airflow and predict its race time.', type: 'DMG', url: '' },
-      { title: 'Source code', note: 'Built on OpenFOAM. GPL-3 licence.', type: 'GitHub', url: '' },
+      { title: 'Dragster Wind Tunnel for Mac', note: 'Test a car exported from your CAD software as a STEP file, see the airflow and predict its race time. Needs an Apple Silicon Mac with macOS 14 or later.', type: 'DMG', url: `${SOFTWARE}/releases/latest` },
+      { title: 'Source code', note: 'Built on OpenFOAM. GPL-3 licence.', type: 'GitHub', url: SOFTWARE },
     ],
   },
   {
     group: 'Track and launcher',
     items: [
       { title: 'Track setup and build guide for teachers', note: 'How to build, set up and run the track.', type: 'PDF', url: '' },
-      { title: 'Launcher and firing guide', note: 'Printed parts and drawings for the start mechanism.', type: 'STEP', url: '' },
+      { title: 'Launcher and firing guide', note: 'Printed parts and drawings for the start mechanism.', type: 'STEP', url: `${REPO}/tree/main/track/firing-guide` },
       { title: 'Gantries and button holders', note: 'Printed parts for the start and finish.', type: 'STEP', url: '' },
-      { title: 'Calibration car and chamber fit-test piece', note: 'A reference car for calibrating your track, and a test print for the cartridge chamber.', type: 'STEP', url: '' },
+      { title: 'Calibration car and chamber fit-test piece', note: 'A reference car for calibrating your track, and a test print for the cartridge chamber.', type: 'STEP', url: `${REPO}/tree/main/track/calibration` },
     ],
   },
   {
