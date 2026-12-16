@@ -41,9 +41,9 @@ export const DOWNLOADS = [
     items: [
       { title: 'Track setup and build guide for teachers', note: 'How to build, set up and run the track.', type: 'PDF', url: '' },
       { title: 'Track surface and stand drawings', note: 'Drawings of a track section and a track stand, with a STEP model of the stand for a manufacturer.', type: 'PDF', url: `${REPO}/tree/main/track/track-build` },
-      { title: 'Launcher and firing guide', note: 'Printed parts and drawings for the start mechanism.', type: 'STEP', url: `${REPO}/tree/main/track/firing-guide` },
+      { title: 'Launcher and firing guide', note: 'Printed parts and drawings for the start mechanism.', type: 'STEP', url: '' },
       { title: 'Gantries and button holders', note: 'Printed parts for the start and finish.', type: 'STEP', url: '' },
-      { title: 'Calibration car and chamber fit-test piece', note: 'A reference car for calibrating your track, and a test print for the cartridge chamber.', type: 'STEP', url: `${REPO}/tree/main/track/calibration` },
+      { title: 'Calibration car and chamber fit-test piece', note: 'A reference car for calibrating your track, and a test print for the cartridge chamber.', type: 'STEP', url: '' },
     ],
   },
   {
